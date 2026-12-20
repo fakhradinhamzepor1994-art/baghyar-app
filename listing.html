@@ -4,29 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ثبت محصول | باغ‌یار</title>
+<meta name="theme-color" content="#176b43">
+<title>ثبت آگهی فروش | باغ‌یار</title>
+
 <style>
-*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
-body{margin:0;background:#f1f6ef;color:#26382b}
-header{background:#176b3a;color:white;padding:24px 18px;border-radius:0 0 24px 24px}
-header h1{margin:0 0 8px;font-size:25px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f2f7f1;color:#26382c}
+header{background:linear-gradient(135deg,#125b39,#26945b);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0 0 9px;font-size:25px}
 header p{margin:0;font-size:13px}
-.container{max-width:600px;margin:20px auto;padding:0 15px 35px}
-.card{background:white;padding:20px;border-radius:18px;box-shadow:0 5px 20px #183c2010}
-h2{color:#176b3a;font-size:19px;margin-top:0}
-.note{background:#e8f5e9;color:#23663a;padding:13px;border-radius:12px;font-size:13px;line-height:2;margin-bottom:20px}
-label{display:block;font-size:14px;font-weight:bold;margin:17px 0 8px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d8e3d8;border-radius:11px;background:#fbfdfb;font-size:14px}
+.container{max-width:650px;margin:22px auto;padding:0 14px 35px}
+.card{background:white;padding:20px;border-radius:18px;box-shadow:0 4px 18px #183d2510;margin-bottom:16px}
+h2{font-size:17px;color:#176b43;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce5dc;border-radius:10px;background:#fbfdfb;font-family:inherit;font-size:14px}
 textarea{min-height:110px;resize:vertical}
-small{display:block;color:#788579;font-size:11px;margin-top:6px;line-height:1.8}
-.upload{border:2px dashed #a8cbb0;background:#f8fcf8;padding:15px;border-radius:13px}
-.upload input{border:0;padding:8px 0}
-.preview{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:12px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#19733e;color:white;font-size:16px;font-weight:bold;margin-top:23px}
-.back{display:block;text-align:center;margin-top:17px;color:#176b3a;text-decoration:none}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#24945b}
+.hint{font-size:11px;color:#7a897e;margin-top:6px;line-height:1.8}
 .required{color:#d33}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap}
+.radio-option{flex:1;min-width:130px;border:1px solid #dce5dc;border-radius:11px;padding:13px;font-size:13px;text-align:center;cursor:pointer}
+.radio-option input{width:auto;margin-left:5px}
+.upload{border:2px dashed #b8d5c1;padding:18px;border-radius:13px;text-align:center;background:#f8fcf8}
+.upload input{border:0;background:transparent}
+.preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.preview img{width:85px;height:85px;object-fit:cover;border-radius:9px}
+.preview video{width:100%;max-height:200px;border-radius:10px}
+.notice{background:#eaf5ec;padding:14px;border-radius:12px;font-size:12px;line-height:2;color:#23663a}
+.submit{width:100%;padding:16px;border:0;border-radius:12px;background:#19733e;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.back{display:block;text-align:center;margin-top:17px;color:#176b43;text-decoration:none}
 </style>
 </head>
+
 <body>
 <header>
 <h1>🌱 باغ‌یار</h1>
@@ -34,9 +43,10 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#19733e;co
 </header>
 
 <div class="container">
+
 <div class="card">
 <h2>ثبت آگهی فروش محصول</h2>
-<div class="note">ثبت تمام آگهی‌ها در مرحله فعلی رایگان است. اطلاعات محصول را با دقت وارد کنید.</div>
+<div class="notice">ثبت آگهی در مرحله فعلی کاملاً رایگان است.</div>
 
 <form id="listingForm">
 
@@ -54,11 +64,16 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#19733e;co
 </select>
 
 <label>وضعیت محصول <span class="required">*</span></label>
-<select id="status" required>
-<option value="">انتخاب وضعیت</option>
-<option>روی درخت (پیش از برداشت)</option>
-<option>برداشت‌شده و آماده فروش</option>
-</select>
+<div class="radio-group">
+<label class="radio-option">
+<input type="radio" name="status" value="روی درخت (پیش از برداشت)" required>
+روی درخت
+</label>
+<label class="radio-option">
+<input type="radio" name="status" value="برداشت‌شده و آماده فروش">
+برداشت‌شده
+</label>
+</div>
 
 <label>محل نگهداری محصول</label>
 <select id="storage">
@@ -68,70 +83,137 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#19733e;co
 <option>باغ</option>
 <option>سایر</option>
 </select>
-<small>اگر محصول روی درخت است، این قسمت اختیاری است.</small>
+<p class="hint">برای محصول روی درخت، این قسمت اختیاری است.</p>
 
 <label>مقدار محصول به کیلوگرم <span class="required">*</span></label>
-<input id="quantity" type="number" min="1" placeholder="مثلاً ۲۰۰۰۰" required>
+<input id="quantity" type="number" min="1" placeholder="مثلاً ۲۰۰۰۰ کیلوگرم" required>
 
 <label>قیمت هر کیلوگرم به تومان <span class="required">*</span></label>
-<input id="price" type="number" min="1" placeholder="مثلاً ۳۵۰۰۰" required>
+<input id="price" type="number" min="1" placeholder="مثلاً ۳۵۰۰۰ تومان" required>
 
 <label>شهرستان <span class="required">*</span></label>
-<select id="city" required>
+<select id="county" required>
 <option value="">انتخاب شهرستان</option>
 <option>اشنویه</option>
 <option>پیرانشهر</option>
 </select>
 
 <label>محل دقیق محصول یا بارگیری</label>
-<input id="location" type="text" placeholder="نام روستا یا محل سردخانه">
-<small>وارد کردن این قسمت اختیاری است.</small>
+<input id="location" type="text" placeholder="نام روستا، باغ یا سردخانه">
+<p class="hint">ثبت محل دقیق اختیاری است.</p>
 
 <label>توضیحات محصول</label>
-<textarea id="description" placeholder="درباره کیفیت، بسته‌بندی، زمان برداشت و شرایط فروش بنویسید..."></textarea>
+<textarea id="description" placeholder="درباره کیفیت، نوع بسته‌بندی، زمان برداشت و شرایط فروش بنویسید..."></textarea>
 
-<label>تصویر محصول <span class="required">*</span></label>
+</div>
+
+<div class="card">
+<h2>تصاویر و ویدئوی محصول</h2>
+
+<label>تصاویر واقعی محصول <span class="required">*</span></label>
 <div class="upload">
-<input id="photo" type="file" accept="image/*" required>
-<small>انتخاب تصویر محصول الزامی است.</small>
-<img id="photoPreview" class="preview" alt="پیش‌نمایش تصویر">
+📷
+<p>تصاویر محصول را انتخاب کنید.</p>
+<input type="file" id="photos" accept="image/*" multiple required>
+<div class="hint">حداقل یک تصویر لازم است.</div>
+<div class="preview" id="photoPreview"></div>
 </div>
 
 <label>ویدئوی محصول (اختیاری)</label>
 <div class="upload">
-<input id="video" type="file" accept="video/*">
-<small>در صورت تمایل ویدئوی محصول را انتخاب کنید.</small>
+🎥
+<p>در صورت تمایل ویدئوی محصول را اضافه کنید.</p>
+<input type="file" id="video" accept="video/*">
+<div class="preview" id="videoPreview"></div>
+</div>
 </div>
 
-<button type="submit">ثبت آگهی</button>
-</form>
+<div class="card">
+<h2>مشخصات فروشنده</h2>
+<label>نام فروشنده یا باغدار <span class="required">*</span></label>
+<input id="seller" type="text" placeholder="نام و نام خانوادگی" required>
 
+<div class="notice" style="margin-top:16px">
+🔒 ارتباط خریدار و فروشنده از طریق پیام‌رسان داخلی باغ‌یار پیش‌بینی شده است. شماره تماس خریدار بدون اجازه او نمایش داده نمی‌شود.
+</div>
+</div>
+
+<div class="card">
+<div class="notice">🌱 ثبت آگهی در نسخه فعلی رایگان است.</div>
+<br>
+<button class="submit" type="submit">ثبت آگهی فروش محصول</button>
 <a class="back" href="index.html">بازگشت به صفحه اصلی</a>
 </div>
+
+</form>
 </div>
 
 <script>
-const photo=document.getElementById("photo");
-const preview=document.getElementById("photoPreview");
+const photoInput=document.getElementById("photos");
+const videoInput=document.getElementById("video");
 
-photo.addEventListener("change",function(){
-const file=this.files[0];
-if(file){
-if(!file.type.startsWith("image/")){
-alert("لطفاً تصویر انتخاب کنید.");
-this.value="";
-preview.style.display="none";
-return;
+function previewFiles(input,target,type){
+target.innerHTML="";
+Array.from(input.files).forEach(file=>{
+const url=URL.createObjectURL(file);
+const el=document.createElement(type);
+el.src=url;
+if(type==="video")el.controls=true;
+target.appendChild(el);
+});
 }
-preview.src=URL.createObjectURL(file);
-preview.style.display="block";
-}
+
+photoInput.addEventListener("change",()=>{
+previewFiles(photoInput,document.getElementById("photoPreview"),"img");
+});
+
+videoInput.addEventListener("change",()=>{
+previewFiles(videoInput,document.getElementById("videoPreview"),"video");
 });
 
 document.getElementById("listingForm").addEventListener("submit",function(e){
 e.preventDefault();
-alert("فرم تکمیل شد. برای ثبت واقعی آگهی باید پایگاه داده و بارگذاری تصاویر را متصل کنیم.");
+
+if(!photoInput.files.length){
+alert("لطفاً حداقل یک تصویر انتخاب کنید.");
+return;
+}
+
+const status=document.querySelector('input[name="status"]:checked');
+if(!status){
+alert("وضعیت محصول را انتخاب کنید.");
+return;
+}
+
+const listing={
+id:Date.now(),
+product:document.getElementById("product").value,
+status:status.value,
+storage:document.getElementById("storage").value,
+quantity:Number(document.getElementById("quantity").value),
+price:Number(document.getElementById("price").value),
+county:document.getElementById("county").value,
+location:document.getElementById("location").value,
+description:document.getElementById("description").value,
+seller:document.getElementById("seller").value,
+createdAt:new Date().toISOString(),
+statusReview:"در انتظار بررسی"
+};
+
+try{
+const old=JSON.parse(localStorage.getItem("baghyarListings")||"[]");
+old.push(listing);
+localStorage.setItem("baghyarListings",JSON.stringify(old));
+alert("اطلاعات آگهی در این مرورگر ذخیره شد. ثبت نهایی در سامانه پس از اتصال سرور فعال می‌شود.");
+this.reset();
+document.getElementById("photoPreview").innerHTML="";
+document.getElementById("videoPreview").innerHTML="";
+window.scrollTo({top:0,behavior:"smooth"});
+}catch(err){
+alert("ذخیره اطلاعات انجام نشد.");
+}
 });
 </script>
+
 </body>
 </html>
