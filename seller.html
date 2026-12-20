@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل فروشنده | باغ‌یار</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#f2f7f0;color:#26382b}
+header{background:linear-gradient(135deg,#12572e,#31934d);color:white;padding:23px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:23px}
+header p{font-size:12px;line-height:1.8}
+main{max-width:650px;margin:auto;padding:16px}
+.welcome{background:white;padding:18px;border-radius:17px;margin-bottom:17px}
+.welcome h2{font-size:18px;color:#176b3a;margin:0 0 8px}
+.welcome p{font-size:12px;color:#718071;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:white;padding:18px 12px;border-radius:15px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#176b3a;margin-bottom:8px}
+.stat span{font-size:12px;color:#68786a}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.actions a{background:#176b3a;color:white;text-decoration:none;text-align:center;padding:14px 6px;border-radius:12px;font-size:13px}
+.actions a.light{background:#e4f2e5;color:#176b3a}
+h3{font-size:17px;margin:24px 2px 12px}
+.notice{background:#fff5df;color:#86651e;padding:13px;border-radius:12px;font-size:12px;line-height:1.9}
+.listing{background:white;padding:16px;border-radius:15px;margin-bottom:11px}
+.listing h4{margin:0 0 9px;font-size:14px}
+.listing p{font-size:12px;color:#718071;line-height:1.8}
+.status{display:inline-block;background:#e7f4e8;color:#277541;padding:6px 9px;border-radius:8px;font-size:10px}
+button{border:0;padding:9px 13px;border-radius:9px;background:#fbe8e8;color:#a33;font-size:11px;margin-top:8px}
+.back{display:block;text-align:center;text-decoration:none;color:#176b3a;margin:22px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌱 باغ‌یار</h1>
+<p>پنل مدیریت فروشنده<br>مدیریت آگهی‌های محصولات باغی</p>
+</header>
+
+<main>
+<section class="welcome">
+<h2>خوش آمدید 👋</h2>
+<p>در این قسمت می‌توانید وضعیت آگهی‌ها و محصولات خود را مشاهده کنید.</p>
+</section>
+
+<section class="stats">
+<div class="stat"><strong id="total">۰</strong><span>تعداد آگهی‌ها</span></div>
+<div class="stat"><strong>۰</strong><span>تعداد درخواست خرید</span></div>
+</section>
+
+<div class="actions">
+<a href="listing.html">＋ ثبت محصول جدید</a>
+<a class="light" href="index.html">مشاهده بازار محصولات</a>
+</div>
+
+<h3>آگهی‌های من</h3>
+
+<div class="notice">
+این نسخه نمایشی است. برای نمایش و مدیریت آگهی‌های واقعی باید حساب کاربری و پایگاه داده را متصل کنیم.
+</div>
+
+<section id="myListings">
+<div class="listing">
+<h4>🍎 نمونه آگهی سیب اشنویه</h4>
+<p>مقدار: ۲۰ تن</p>
+<p>قیمت هر کیلو: ۳۵,۰۰۰ تومان</p>
+<span class="status">نمونه نمایشی</span>
+</div>
+</section>
+
+<a class="back" href="index.html">← بازگشت به صفحه اصلی</a>
+</main>
+</body>
+</html>
