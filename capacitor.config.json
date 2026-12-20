@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.baghyar.app",
+  "appName": "باغ‌یار",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
