@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b43">
+<title>باغ‌یار | بازار محصولات باغی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f4f8f2;color:#24382a}
+header{background:linear-gradient(135deg,#145b38,#26965a);color:white;padding:23px 18px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:bold}
+.tagline{font-size:12px;margin-top:8px}
+.lang{background:#ffffff25;color:white;border:1px solid #ffffff55;border-radius:10px;padding:9px}
+.search{display:flex;background:white;border-radius:13px;padding:7px;margin-top:20px}
+.search input{border:0;outline:0;flex:1;min-width:0;padding:9px;font-size:13px}
+.search button{background:#176b43;color:white;border:0;border-radius:9px;padding:9px 14px}
+main{max-width:650px;margin:auto;padding:16px 14px 100px}
+.hero{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#e1f1d8,#f7f8e9);padding:17px;border-radius:18px;margin-top:15px}
+.hero h2{color:#176b43;font-size:19px;line-height:1.8}
+.hero p{font-size:11px;line-height:2;color:#536b58}
+.fruit{font-size:48px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.action{padding:14px 5px;border:0;border-radius:12px;font-weight:bold}
+.green{background:#176b43;color:white}
+.light{background:white;color:#176b43}
+h3{font-size:16px;margin:25px 0 14px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.category{background:white;border:1px solid #e5ece3;border-radius:13px;text-align:center;padding:12px 3px;font-size:11px;cursor:pointer}
+.category div{font-size:25px;margin-bottom:7px}
+.filters{display:flex;gap:7px;overflow:auto;padding-bottom:8px}
+.filter{white-space:nowrap;background:white;border:1px solid #dce8dd;color:#506456;border-radius:20px;padding:9px 12px;font-size:11px}
+.filter.active{background:#176b43;color:white}
+.listing{background:white;border-radius:15px;overflow:hidden;margin-bottom:13px;border:1px solid #e8eee6}
+.photo{height:125px;background:linear-gradient(120deg,#e4f1dc,#c8e2bc);display:flex;align-items:center;justify-content:center;font-size:65px}
+.details{padding:13px}
+.details h4{margin:10px 0;font-size:14px}
+.meta{font-size:11px;color:#718075;line-height:2}
+.price{color:#176b43;font-weight:bold;font-size:13px;margin-top:10px}
+.tag{background:#e9f4e9;color:#176b43;padding:5px 8px;border-radius:8px;font-size:10px}
+.empty{display:none;text-align:center;padding:25px;color:#78867b}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5ece5;display:flex;justify-content:space-around;padding:11px 4px calc(11px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#176b43;font-size:11px}
+nav b{display:block;font-size:21px;margin-bottom:4px}
+.note{text-align:center;font-size:11px;color:#839085;margin:22px}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div>
+<div class="logo">🌱 باغ‌یار</div>
+<div class="tagline">بازار مستقیم محصولات باغی ایران و جهان</div>
+</div>
+<button class="lang" onclick="alert('زبان‌های بیشتر در نسخه بعدی')">🌐 فارسی</button>
+</div>
+<div class="search">
+<input id="search" placeholder="جست‌وجوی میوه و محصولات...">
+<button onclick="filterProducts()">جستجو</button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<h2>محصول باغت را<br>به بازار معرفی کن!</h2>
+<p>ارتباط مستقیم باغداران و خریداران<br>از اشنویه و پیرانشهر تا سراسر جهان</p>
+</div>
+<div class="fruit">🍎🍇</div>
+</section>
+
+<div class="actions">
+<button class="action green" onclick="alert('فرم ثبت محصول در مرحله بعد ساخته می‌شود')">＋ ثبت محصول</button>
+<button class="action light" onclick="document.getElementById('market').scrollIntoView()">مشاهده بازار ←</button>
+</div>
+
+<h3>دسته‌بندی محصولات</h3>
+<div class="categories">
+<div class="category" onclick="choose('همه')"><div>🍎</div>سیب</div>
+<div class="category" onclick="choose('همه')"><div>🍇</div>انگور</div>
+<div class="category" onclick="choose('همه')"><div>🍐</div>گلابی</div>
+<div class="category" onclick="choose('همه')"><div>🍑</div>هلو</div>
+<div class="category" onclick="choose('همه')"><div>🍒</div>گیلاس</div>
+<div class="category" onclick="choose('همه')"><div>🍏</div>آلو</div>
+<div class="category" onclick="choose('همه')"><div>🌰</div>گردو</div>
+<div class="category" onclick="choose('همه')"><div>🍒</div>آلبالو</div>
+</div>
+
+<h3 id="market">آخرین آگهی‌های بازار</h3>
+<div class="filters">
+<button class="filter active" onclick="choose('همه',this)">همه</button>
+<button class="filter" onclick="choose('روی درخت',this)">روی درخت</button>
+<button class="filter" onclick="choose('برداشت‌شده',this)">برداشت‌شده</button>
+<button class="filter" onclick="choose('سردخانه',this)">سردخانه</button>
+</div>
+
+<div id="products">
+<article class="listing" data-type="برداشت‌شده">
+<div class="photo">🍎</div>
+<div class="details">
+<span class="tag">نمونه نمایشی</span>
+<h4>سیب درختی اشنویه</h4>
+<div class="meta">📍 اشنویه، آذربایجان غربی<br>📦 محصول برداشت‌شده</div>
+<div class="price">قیمت: توافقی</div>
+</div>
+</article>
+
+<article class="listing" data-type="روی درخت">
+<div class="photo">🌳🍏</div>
+<div class="details">
+<span class="tag">نمونه نمایشی</span>
+<h4>سیب باغی روی درخت</h4>
+<div class="meta">📍 پیرانشهر، آذربایجان غربی<br>🌳 قابل عرضه پیش از برداشت</div>
+<div class="price">قیمت: توافقی</div>
+</div>
+</article>
+
+<article class="listing" data-type="سردخانه">
+<div class="photo">❄️🍎</div>
+<div class="details">
+<span class="tag">نمونه نمایشی</span>
+<h4>سیب موجود در سردخانه</h4>
+<div class="meta">📍 اشنویه، آذربایجان غربی<br>❄️ محصول آماده عرضه</div>
+<div class="price">قیمت: توافقی</div>
+</div>
+</article>
+</div>
+<div class="empty" id="empty">محصولی پیدا نشد.</div>
+<p class="note">باغ‌یار؛ پلی میان باغداران و خریداران 🌱</p>
+</main>
+
+<nav>
+<button onclick="window.scrollTo(0,0)"><b>⌂</b>خانه</button>
+<button onclick="document.getElementById('market').scrollIntoView()"><b>▦</b>بازار</button>
+<button onclick="alert('فرم ثبت آگهی در مرحله بعد')"><b>＋</b>ثبت آگهی</button>
+<button onclick="alert('حساب کاربری در مرحله بعد')"><b>♙</b>حساب من</button>
+</nav>
+
+<script>
+let current='همه';
+function choose(type,button){
+current=type;
+document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+filterProducts();
+}
+function filterProducts(){
+let q=document.getElementById('search').value.trim().toLowerCase();
+let count=0;
+document.querySelectorAll('.listing').forEach(item=>{
+let matchType=current==='همه'||item.dataset.type===current;
+let matchText=item.innerText.toLowerCase().includes(q);
+item.style.display=matchType&&matchText?'block':'none';
+if(matchType&&matchText)count++;
+});
+document.getElementById('empty').style.display=count?'none':'block';
+}
+document.getElementById('search').addEventListener('input',filterProducts);
+</script>
+</body>
+</html>
