@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت محصول | باغ‌یار</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#f1f6ef;color:#26382b}
+header{background:#176b3a;color:white;padding:24px 18px;border-radius:0 0 24px 24px}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;font-size:13px}
+.container{max-width:600px;margin:20px auto;padding:0 15px 35px}
+.card{background:white;padding:20px;border-radius:18px;box-shadow:0 5px 20px #183c2010}
+h2{color:#176b3a;font-size:19px;margin-top:0}
+.note{background:#e8f5e9;color:#23663a;padding:13px;border-radius:12px;font-size:13px;line-height:2;margin-bottom:20px}
+label{display:block;font-size:14px;font-weight:bold;margin:17px 0 8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d8e3d8;border-radius:11px;background:#fbfdfb;font-size:14px}
+textarea{min-height:110px;resize:vertical}
+small{display:block;color:#788579;font-size:11px;margin-top:6px;line-height:1.8}
+.upload{border:2px dashed #a8cbb0;background:#f8fcf8;padding:15px;border-radius:13px}
+.upload input{border:0;padding:8px 0}
+.preview{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:12px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#19733e;color:white;font-size:16px;font-weight:bold;margin-top:23px}
+.back{display:block;text-align:center;margin-top:17px;color:#176b3a;text-decoration:none}
+.required{color:#d33}
+</style>
+</head>
+<body>
+<header>
+<h1>🌱 باغ‌یار</h1>
+<p>محصولت را معرفی کن، خریدارش را پیدا کن</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>ثبت آگهی فروش محصول</h2>
+<div class="note">ثبت تمام آگهی‌ها در مرحله فعلی رایگان است. اطلاعات محصول را با دقت وارد کنید.</div>
+
+<form id="listingForm">
+
+<label>نوع محصول <span class="required">*</span></label>
+<select id="product" required>
+<option value="">انتخاب محصول</option>
+<option>سیب</option>
+<option>انگور</option>
+<option>گلابی</option>
+<option>هلو</option>
+<option>گیلاس</option>
+<option>آلو</option>
+<option>گردو</option>
+<option>آلبالو</option>
+</select>
+
+<label>وضعیت محصول <span class="required">*</span></label>
+<select id="status" required>
+<option value="">انتخاب وضعیت</option>
+<option>روی درخت (پیش از برداشت)</option>
+<option>برداشت‌شده و آماده فروش</option>
+</select>
+
+<label>محل نگهداری محصول</label>
+<select id="storage">
+<option value="">انتخاب محل نگهداری</option>
+<option>سردخانه</option>
+<option>انبار</option>
+<option>باغ</option>
+<option>سایر</option>
+</select>
+<small>اگر محصول روی درخت است، این قسمت اختیاری است.</small>
+
+<label>مقدار محصول به کیلوگرم <span class="required">*</span></label>
+<input id="quantity" type="number" min="1" placeholder="مثلاً ۲۰۰۰۰" required>
+
+<label>قیمت هر کیلوگرم به تومان <span class="required">*</span></label>
+<input id="price" type="number" min="1" placeholder="مثلاً ۳۵۰۰۰" required>
+
+<label>شهرستان <span class="required">*</span></label>
+<select id="city" required>
+<option value="">انتخاب شهرستان</option>
+<option>اشنویه</option>
+<option>پیرانشهر</option>
+</select>
+
+<label>محل دقیق محصول یا بارگیری</label>
+<input id="location" type="text" placeholder="نام روستا یا محل سردخانه">
+<small>وارد کردن این قسمت اختیاری است.</small>
+
+<label>توضیحات محصول</label>
+<textarea id="description" placeholder="درباره کیفیت، بسته‌بندی، زمان برداشت و شرایط فروش بنویسید..."></textarea>
+
+<label>تصویر محصول <span class="required">*</span></label>
+<div class="upload">
+<input id="photo" type="file" accept="image/*" required>
+<small>انتخاب تصویر محصول الزامی است.</small>
+<img id="photoPreview" class="preview" alt="پیش‌نمایش تصویر">
+</div>
+
+<label>ویدئوی محصول (اختیاری)</label>
+<div class="upload">
+<input id="video" type="file" accept="video/*">
+<small>در صورت تمایل ویدئوی محصول را انتخاب کنید.</small>
+</div>
+
+<button type="submit">ثبت آگهی</button>
+</form>
+
+<a class="back" href="index.html">بازگشت به صفحه اصلی</a>
+</div>
+</div>
+
+<script>
+const photo=document.getElementById("photo");
+const preview=document.getElementById("photoPreview");
+
+photo.addEventListener("change",function(){
+const file=this.files[0];
+if(file){
+if(!file.type.startsWith("image/")){
+alert("لطفاً تصویر انتخاب کنید.");
+this.value="";
+preview.style.display="none";
+return;
+}
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+}
+});
+
+document.getElementById("listingForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("فرم تکمیل شد. برای ثبت واقعی آگهی باید پایگاه داده و بارگذاری تصاویر را متصل کنیم.");
+});
+</script>
+</body>
+</html>
