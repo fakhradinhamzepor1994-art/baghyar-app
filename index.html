@@ -4,321 +4,533 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#176b43">
-<title>ثبت آگهی فروش | باغ‌یار</title>
+<meta name="theme-color" content="#145b38">
+<title>باغ‌یار | بازار محصولات باغی</title>
 
 <style>
 *{box-sizing:border-box}
+:root{
+ --green:#176b43;
+ --dark:#10472f;
+ --light:#eef6ee;
+ --gold:#e9b957;
+ --text:#26382d;
+}
 body{
  margin:0;
  font-family:Tahoma,Arial,sans-serif;
- background:#f3f7f2;
- color:#24352b;
+ background:#f6f8f4;
+ color:var(--text);
 }
-header{
- background:linear-gradient(135deg,#125b39,#26945b);
- color:white;
- padding:25px 18px;
- border-radius:0 0 25px 25px;
-}
-header h1{margin:0 0 9px;font-size:25px}
-header p{margin:0;font-size:13px;opacity:.9}
-.container{max-width:650px;margin:20px auto;padding:0 14px}
-.card{
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+.topbar{
  background:white;
- padding:20px;
- border-radius:18px;
- box-shadow:0 4px 18px #183d2510;
- margin-bottom:16px;
+ padding:13px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 12px #163c2010;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-h2{font-size:17px;color:#176b43;margin:0 0 18px}
-label{
- display:block;
- font-size:13px;
+.logo{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ color:var(--green);
+ font-size:23px;
  font-weight:bold;
+}
+.logo-icon{
+ width:42px;height:42px;
+ background:#e6f3e8;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+}
+.nav{
+ display:flex;
+ align-items:center;
+ gap:20px;
+ font-size:13px;
+ color:#536458;
+}
+.nav a:hover{color:var(--green)}
+.nav-button{
+ background:var(--green);
+ color:white!important;
+ padding:11px 16px;
+ border-radius:10px;
+}
+.hero{
+ margin:18px auto;
+ width:92%;
+ max-width:1200px;
+ min-height:340px;
+ border-radius:25px;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 85% 20%,#ffffff30 0 8%,transparent 8.5%),
+ linear-gradient(120deg,#0d4c30,#187447 60%,#65a66d);
+ color:white;
+ position:relative;
+ display:flex;
+ align-items:center;
+}
+.hero:after{
+ content:"🍎";
+ position:absolute;
+ left:7%;
+ bottom:10px;
+ font-size:150px;
+ filter:drop-shadow(0 15px 15px #082c1c50);
+ opacity:.95;
+}
+.hero-content{
+ position:relative;
+ z-index:1;
+ padding:42px 7%;
+ max-width:650px;
+}
+.hero-tag{
+ display:inline-block;
+ background:#ffffff20;
+ border:1px solid #ffffff40;
+ padding:8px 13px;
+ border-radius:30px;
+ font-size:12px;
+}
+.hero h1{
+ font-size:34px;
+ line-height:1.8;
  margin:15px 0 8px;
 }
-input,select,textarea{
- width:100%;
- padding:13px;
- border:1px solid #dce5dc;
- border-radius:10px;
- background:#fbfdfb;
- font-family:inherit;
+.hero p{
+ color:#e4f1e7;
  font-size:14px;
+ line-height:2.2;
+}
+.hero-actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:23px;
+}
+.btn{
+ display:inline-block;
+ padding:13px 19px;
+ border-radius:11px;
+ font-size:13px;
+ font-weight:bold;
+}
+.btn-gold{background:var(--gold);color:#3b321d}
+.btn-white{background:white;color:var(--green)}
+.container{
+ width:92%;
+ max-width:1150px;
+ margin:30px auto;
+}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:17px;
+}
+.section-title h2{
+ font-size:19px;
+ margin:0;
+ color:#234a32;
+}
+.section-title span{
+ color:#849187;
+ font-size:11px;
+}
+.search-box{
+ background:white;
+ padding:17px;
+ border-radius:17px;
+ box-shadow:0 4px 18px #183d2509;
+ display:flex;
+ gap:10px;
+ margin-bottom:32px;
+}
+.search-box input{
+ flex:1;
+ min-width:0;
+ border:1px solid #e0e9df;
+ background:#fbfdfb;
+ padding:14px;
+ border-radius:10px;
+ font-size:13px;
  outline:none;
 }
-input:focus,select:focus,textarea:focus{
- border-color:#24945b;
-}
-textarea{min-height:110px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{font-size:11px;color:#7a897e;margin-top:6px}
-.required{color:#d33}
-.radio-group{display:flex;gap:10px;flex-wrap:wrap}
-.radio-option{
- flex:1;
- min-width:125px;
- border:1px solid #dce5dc;
- border-radius:11px;
- padding:13px;
- font-size:13px;
- text-align:center;
- cursor:pointer;
-}
-.radio-option input{width:auto;margin-left:5px}
-.upload{
- border:2px dashed #b8d5c1;
- padding:20px;
- border-radius:13px;
- text-align:center;
- background:#f8fcf8;
-}
-.upload input{border:0;background:transparent}
-.preview{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:12px;
-}
-.preview img,.preview video{
- width:100px;height:90px;object-fit:cover;border-radius:9px;
-}
-.submit{
- width:100%;
+.search-box button{
  border:0;
- padding:16px;
- border-radius:12px;
+ border-radius:10px;
+ background:var(--green);
  color:white;
- font-size:16px;
- font-weight:bold;
- background:linear-gradient(135deg,#176b43,#279b60);
+ padding:0 23px;
  cursor:pointer;
 }
-.notice{
- background:#eaf6ed;
- color:#176b43;
- border-radius:10px;
- padding:12px;
+.fruit-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+}
+.fruit{
+ background:white;
+ border:1px solid #edf1eb;
+ border-radius:17px;
+ padding:17px 8px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+.fruit:hover{
+ transform:translateY(-4px);
+ box-shadow:0 8px 20px #173d2015;
+ border-color:#b9d8bd;
+}
+.fruit-icon{
+ width:65px;height:65px;
+ margin:0 auto 10px;
+ border-radius:20px;
+ background:#f0f7ee;
+ display:grid;
+ place-items:center;
+ font-size:36px;
+}
+.fruit strong{font-size:13px;color:#34513b}
+.fruit small{
+ display:block;
+ color:#8a968c;
+ font-size:10px;
+ margin-top:6px;
+}
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin:34px 0;
+}
+.feature{
+ background:white;
+ border-radius:16px;
+ padding:19px;
+ border:1px solid #edf1eb;
+}
+.feature-icon{font-size:27px}
+.feature h3{font-size:14px;color:var(--green)}
+.feature p{
+ font-size:11px;
+ color:#7a887d;
+ line-height:2;
+ margin-bottom:0;
+}
+.empty{
+ background:white;
+ border:1px dashed #cbdccc;
+ border-radius:17px;
+ text-align:center;
+ padding:35px 15px;
+}
+.empty-icon{font-size:42px}
+.empty h3{font-size:15px;color:#36533d}
+.empty p{
  font-size:12px;
+ color:#829086;
  line-height:2;
 }
-#success{
- display:none;
- background:#e6f7e9;
- color:#176b43;
- padding:18px;
- border-radius:12px;
- line-height:2;
- margin-bottom:15px;
-}
-.back{
- color:white;
- text-decoration:none;
- font-size:13px;
+.empty a{
  display:inline-block;
- margin-top:18px;
+ background:var(--green);
+ color:white;
+ padding:12px 19px;
+ border-radius:10px;
+ font-size:12px;
+ margin-top:8px;
 }
-@media(max-width:430px){
- .row{grid-template-columns:1fr}
+.cta{
+ background:linear-gradient(120deg,#145b39,#247b4c);
+ border-radius:20px;
+ color:white;
+ padding:27px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin:32px 0;
+}
+.cta h2{font-size:18px;margin:0 0 8px}
+.cta p{font-size:12px;color:#dcece0;line-height:2}
+.cta a{
+ background:#f0c66c;
+ color:#3e341e;
+ padding:13px 18px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+footer{
+ background:#103d29;
+ color:white;
+ padding:30px 5% 20px;
+}
+.footer-content{
+ max-width:1150px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:25px;
+}
+footer h3{font-size:16px}
+footer p,footer a{
+ font-size:11px;
+ color:#c2d7c7;
+ line-height:2.2;
+}
+.footer-links a{display:block}
+.copyright{
+ text-align:center;
+ border-top:1px solid #ffffff20;
+ margin-top:25px;
+ padding-top:17px;
+ color:#aac4b1;
+ font-size:10px;
+}
+.no-result{
+ display:none;
+ text-align:center;
+ color:#a14a36;
+ font-size:12px;
+ padding:15px;
+}
+@media(max-width:650px){
+ .nav{gap:10px;font-size:11px}
+ .nav .optional{display:none}
+ .nav-button{padding:9px}
+ .hero{min-height:320px}
+ .hero-content{padding:30px 7%}
+ .hero h1{font-size:25px}
+ .hero:after{font-size:100px;left:2%;opacity:.55}
+ .fruit-grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}
+ .cta{align-items:flex-start;flex-direction:column}
+ .footer-content{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <h1>🌳 باغ‌یار</h1>
- <p>بازار خرید و فروش مستقیم محصولات باغی</p>
- <a href="index.html" class="back">← بازگشت به صفحه اصلی</a>
+<header class="topbar">
+ <a href="index.html" class="logo">
+  <span class="logo-icon">🌱</span>
+  باغ‌یار
+ </a>
+
+ <nav class="nav">
+  <a href="#products">محصولات</a>
+  <a href="#market" class="optional">بازار فروش</a>
+  <a href="accont.html">حساب کاربری</a>
+  <a href="listing.html" class="nav-button">ثبت آگهی +</a>
+ </nav>
 </header>
 
-<div class="container">
+<section class="hero">
+ <div class="hero-content">
+  <span class="hero-tag">🌿 بازار تخصصی محصولات باغی</span>
+  <h1>از باغ شما<br>تا بازار سراسر ایران و جهان</h1>
+  <p>
+   باغ‌یار، راهی ساده برای معرفی محصولات باغی،
+   ارتباط با خریداران و رونق تجارت میوه است.
+  </p>
+  <div class="hero-actions">
+   <a class="btn btn-gold" href="#products">مشاهده محصولات</a>
+   <a class="btn btn-white" href="listing.html">ثبت آگهی رایگان</a>
+  </div>
+ </div>
+</section>
 
- <div class="card">
-  <h2>📝 ثبت آگهی فروش محصول</h2>
-  <div class="notice">
-   ثبت آگهی در باغ‌یار فعلاً کاملاً رایگان است.
-   اطلاعات محصول را با دقت وارد کنید تا خریداران بتوانند بهتر انتخاب کنند.
+<main class="container">
+
+ <section>
+  <div class="section-title">
+   <h2>🔎 جست‌وجوی محصولات</h2>
+   <span>محصول موردنظرت را پیدا کن</span>
+  </div>
+
+  <div class="search-box">
+   <input id="searchInput" type="search"
+    placeholder="نام محصول را وارد کنید؛ مثلاً سیب یا انگور...">
+   <button onclick="searchProducts()">جست‌وجو</button>
+  </div>
+  <div id="searchMessage" class="no-result">
+   محصول موردنظر پیدا نشد.
+  </div>
+ </section>
+
+ <section id="products">
+  <div class="section-title">
+   <h2>🍎 دسته‌بندی محصولات</h2>
+   <span>۸ گروه محصول در باغ‌یار</span>
+  </div>
+
+  <div class="fruit-grid" id="fruitGrid">
+
+   <a class="fruit" data-name="سیب" href="listing.html">
+    <div class="fruit-icon">🍎</div>
+    <strong>سیب</strong>
+    <small>مشاهده و عرضه سیب</small>
+   </a>
+
+   <a class="fruit" data-name="انگور" href="listing.html">
+    <div class="fruit-icon">🍇</div>
+    <strong>انگور</strong>
+    <small>مشاهده و عرضه انگور</small>
+   </a>
+
+   <a class="fruit" data-name="گلابی" href="listing.html">
+    <div class="fruit-icon">🍐</div>
+    <strong>گلابی</strong>
+    <small>مشاهده و عرضه گلابی</small>
+   </a>
+
+   <a class="fruit" data-name="هلو" href="listing.html">
+    <div class="fruit-icon">🍑</div>
+    <strong>هلو</strong>
+    <small>مشاهده و عرضه هلو</small>
+   </a>
+
+   <a class="fruit" data-name="گیلاس" href="listing.html">
+    <div class="fruit-icon">🍒</div>
+    <strong>گیلاس</strong>
+    <small>مشاهده و عرضه گیلاس</small>
+   </a>
+
+   <a class="fruit" data-name="آلو" href="listing.html">
+    <div class="fruit-icon">🫐</div>
+    <strong>آلو</strong>
+    <small>مشاهده و عرضه آلو</small>
+   </a>
+
+   <a class="fruit" data-name="گردو" href="listing.html">
+    <div class="fruit-icon">🌰</div>
+    <strong>گردو</strong>
+    <small>مشاهده و عرضه گردو</small>
+   </a>
+
+   <a class="fruit" data-name="آلبالو" href="listing.html">
+    <div class="fruit-icon">🍒</div>
+    <strong>آلبالو</strong>
+    <small>مشاهده و عرضه آلبالو</small>
+   </a>
+
+  </div>
+ </section>
+
+ <section class="features">
+  <div class="feature">
+   <div class="feature-icon">🌳</div>
+   <h3>ویژه باغداران</h3>
+   <p>معرفی محصول روی درخت یا محصول برداشت‌شده و ارتباط با خریداران.</p>
+  </div>
+
+  <div class="feature">
+   <div class="feature-icon">🏬</div>
+   <h3>ویژه سردخانه‌ها</h3>
+   <p>معرفی موجودی محصولات و فراهم کردن مسیر ارتباط با بازار.</p>
+  </div>
+
+  <div class="feature">
+   <div class="feature-icon">🌍</div>
+   <h3>بازار گسترده</h3>
+   <p>امکان معرفی محصولات به خریداران سراسر ایران و بازارهای خارجی.</p>
+  </div>
+ </section>
+
+ <section id="market">
+  <div class="section-title">
+   <h2>🧺 آگهی‌های تازه فروش</h2>
+   <span>بازار محصولات باغ‌یار</span>
+  </div>
+
+  <div class="empty">
+   <div class="empty-icon">🍏</div>
+   <h3>به‌زودی محصولات فروشندگان اینجا نمایش داده می‌شوند</h3>
+   <p>
+    پس از اتصال پایگاه داده، آگهی‌های تأییدشده
+    باغداران و سردخانه‌ها در این قسمت نمایش داده خواهند شد.
+   </p>
+   <a href="listing.html">ثبت اولین آگهی رایگان</a>
+  </div>
+ </section>
+
+ <section class="cta">
+  <div>
+   <h2>محصولی برای فروش داری؟</h2>
+   <p>همین حالا محصولت را در باغ‌یار معرفی کن.</p>
+  </div>
+  <a href="listing.html">ثبت آگهی رایگان ←</a>
+ </section>
+
+</main>
+
+<footer>
+ <div class="footer-content">
+  <div>
+   <h3>🌱 باغ‌یار</h3>
+   <p>
+    بستری برای معرفی و خریدوفروش محصولات باغی،
+    ارتباط باغداران، سردخانه‌ها و خریداران.
+   </p>
+  </div>
+
+  <div class="footer-links">
+   <h3>دسترسی سریع</h3>
+   <a href="#products">محصولات</a>
+   <a href="listing.html">ثبت آگهی فروش</a>
+   <a href="accont.html">حساب کاربری</a>
+  </div>
+
+  <div class="footer-links">
+   <h3>ویژه فروشندگان</h3>
+   <a href="seller.html">پنل فروشنده</a>
+   <a href="listing.html">معرفی محصول</a>
   </div>
  </div>
 
- <div id="success">
-  <strong>✅ اطلاعات آگهی ثبت شد.</strong>
-  <div>آگهی شما در این نسخه آزمایشی روی همین دستگاه ذخیره شده است.</div>
+ <div class="copyright">
+  © تمامی حقوق برای باغ‌یار محفوظ است.
  </div>
-
- <form id="listingForm">
-
-  <div class="card">
-   <h2>۱. مشخصات محصول</h2>
-
-   <label>نوع محصول <span class="required">*</span></label>
-   <select id="product" required>
-    <option value="">انتخاب محصول</option>
-    <option>سیب</option>
-    <option>انگور</option>
-    <option>گلابی</option>
-    <option>هلو</option>
-    <option>گیلاس</option>
-    <option>آلو</option>
-    <option>گردو</option>
-    <option>آلبالو</option>
-   </select>
-
-   <label>وضعیت محصول <span class="required">*</span></label>
-   <div class="radio-group">
-    <label class="radio-option">
-     <input type="radio" name="status" value="روی درخت" required>
-     🌳 روی درخت (پیش از برداشت)
-    </label>
-    <label class="radio-option">
-     <input type="radio" name="status" value="برداشت شده">
-     📦 برداشت‌شده و آماده فروش
-    </label>
-   </div>
-
-   <div class="row">
-    <div>
-     <label>مقدار محصول (کیلوگرم) <span class="required">*</span></label>
-     <input type="number" id="quantity" min="1" placeholder="مثلاً 10000" required>
-    </div>
-    <div>
-     <label>قیمت هر کیلو (تومان) <span class="required">*</span></label>
-     <input type="number" id="price" min="1" placeholder="مثلاً 50000" required>
-    </div>
-   </div>
-   <p class="hint">قیمت‌گذاری فقط بر اساس هر کیلوگرم انجام می‌شود.</p>
-
-   <label>توضیحات محصول</label>
-   <textarea id="description" placeholder="درباره کیفیت، رقم محصول، اندازه، رنگ، زمان برداشت، بسته‌بندی و شرایط فروش توضیح دهید..."></textarea>
-  </div>
-
-  <div class="card">
-   <h2>۲. محل محصول و بارگیری</h2>
-
-   <label>شهرستان <span class="required">*</span></label>
-   <select id="county" required>
-    <option value="">انتخاب شهرستان</option>
-    <option>اشنویه</option>
-    <option>پیرانشهر</option>
-    <option>سایر شهرستان‌ها</option>
-   </select>
-
-   <label>محل دقیق محصول یا بارگیری</label>
-   <input id="location" type="text" placeholder="مثلاً نام روستا، باغ یا سردخانه">
-   <p class="hint">ثبت محل دقیق اختیاری است.</p>
-  </div>
-
-  <div class="card">
-   <h2>۳. تصاویر و ویدئو</h2>
-
-   <label>تصاویر محصول <span class="required">*</span></label>
-   <div class="upload">
-    📷
-    <p>تصاویر واقعی محصول را انتخاب کنید.</p>
-    <input type="file" id="photos" accept="image/*" multiple required>
-    <div class="hint">حداقل یک تصویر لازم است.</div>
-    <div class="preview" id="photoPreview"></div>
-   </div>
-
-   <label>ویدئوی محصول (اختیاری)</label>
-   <div class="upload">
-    🎥
-    <p>در صورت تمایل ویدئوی محصول را اضافه کنید.</p>
-    <input type="file" id="video" accept="video/*">
-    <div class="preview" id="videoPreview"></div>
-   </div>
-  </div>
-
-  <div class="card">
-   <h2>۴. مشخصات فروشنده</h2>
-
-   <label>نام فروشنده یا باغدار <span class="required">*</span></label>
-   <input type="text" id="seller" placeholder="نام و نام خانوادگی" required>
-
-   <div class="notice" style="margin-top:16px">
-    🔒 ارتباط خریدار و فروشنده در باغ‌یار از طریق پیام‌رسان داخلی پیش‌بینی شده است. شماره تماس خریدار بدون اجازه او نمایش داده نمی‌شود.
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="notice">
-    🌱 ثبت آگهی در نسخه فعلی رایگان است.
-   </div>
-   <br>
-   <button type="submit" class="submit">ثبت آگهی فروش محصول</button>
-  </div>
-
- </form>
-</div>
+</footer>
 
 <script>
-const photoInput = document.getElementById("photos");
-const videoInput = document.getElementById("video");
+function searchProducts(){
+ const input=document.getElementById("searchInput");
+ const query=input.value.trim().replace(/\s/g,"");
+ const items=document.querySelectorAll(".fruit");
+ const message=document.getElementById("searchMessage");
+ let found=0;
 
-function previewFiles(input, target, type){
- target.innerHTML="";
- Array.from(input.files).forEach(file=>{
-  const url=URL.createObjectURL(file);
-  const el=document.createElement(type);
-  el.src=url;
-  if(type==="video") el.controls=true;
-  target.appendChild(el);
+ items.forEach(item=>{
+  const name=item.dataset.name.replace(/\s/g,"");
+  const match=!query || name.includes(query);
+  item.style.display=match?"block":"none";
+  if(match)found++;
  });
+
+ message.style.display=found?"none":"block";
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 
-photoInput.addEventListener("change",()=>{
- previewFiles(photoInput,document.getElementById("photoPreview"),"img");
-});
-
-videoInput.addEventListener("change",()=>{
- previewFiles(videoInput,document.getElementById("videoPreview"),"video");
-});
-
-document.getElementById("listingForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- const photos=Array.from(photoInput.files);
- if(!photos.length){
-  alert("لطفاً حداقل یک تصویر انتخاب کنید.");
-  return;
- }
-
- const status=document.querySelector('input[name="status"]:checked');
- if(!status){
-  alert("وضعیت محصول را انتخاب کنید.");
-  return;
- }
-
- const listing={
-  id:Date.now(),
-  product:document.getElementById("product").value,
-  status:status.value,
-  quantity:Number(document.getElementById("quantity").value),
-  price:Number(document.getElementById("price").value),
-  description:document.getElementById("description").value,
-  county:document.getElementById("county").value,
-  location:document.getElementById("location").value,
-  seller:document.getElementById("seller").value,
-  createdAt:new Date().toISOString(),
-  statusReview:"در انتظار بررسی"
- };
-
- try{
-  const old=JSON.parse(localStorage.getItem("baghyarListings")||"[]");
-  old.push(listing);
-  localStorage.setItem("baghyarListings",JSON.stringify(old));
- }catch(err){
-  alert("ذخیره اطلاعات انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.");
-  return;
- }
-
- document.getElementById("success").style.display="block";
- this.reset();
- document.getElementById("photoPreview").innerHTML="";
- document.getElementById("videoPreview").innerHTML="";
- window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("searchInput").addEventListener("keydown",function(e){
+ if(e.key==="Enter")searchProducts();
 });
 </script>
 
